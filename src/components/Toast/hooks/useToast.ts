@@ -1,0 +1,13 @@
+import { useContext } from 'react';
+import type { ToastContextValue } from '../types';
+import { ToastContext } from '../ToastContext';
+
+const useToast = (): ToastContextValue => {
+  const context = useContext(ToastContext);
+  if (!context) {
+    throw new Error('useToast must be used within a ToastProvider');
+  }
+  return context;
+};
+
+export default useToast;
